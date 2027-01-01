@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Cold-Chain Lab Storage Monitor",
+  "version": "1.0.0",
+  "description": "Offline 2–8 °C and -20 °C laboratory cold-chain temperature log auditor and excursion checker.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Cold-Chain Lab Storage Monitor"
+  },
+  "permissions": [],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "coldchain-vial-monitor@peptidescostarica.net",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

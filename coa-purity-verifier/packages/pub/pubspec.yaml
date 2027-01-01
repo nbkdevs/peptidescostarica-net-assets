@@ -1,0 +1,11 @@
+name: coa_purity_verifier
+description: Laboratory Certificate of Analysis (COA) HPLC purity, Mass Spectrometry molecular weight tolerance, and net-mass variance verifier.
+version: 1.0.0
+homepage: https://peptidescostarica.net/lab-tests-coa-results/
+repository: https://github.com/nbkdevs/coa-purity-verifier
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dev_dependencies:
+  test: ^1.25.0

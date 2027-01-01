@@ -1,0 +1,119 @@
+{
+  "GitHub-B": {
+    "http": 200,
+    "links": [
+      {
+        "href": "https://peptidescostarica.net/",
+        "rel": "noopener noreferrer nofollow",
+        "text": "peptidescostarica.net/"
+      },
+      {
+        "href": "https://peptidescostarica.net/",
+        "rel": "nofollow",
+        "text": "peptides in Costa Rica"
+      },
+      {
+        "href": "https://peptidescostarica.net/",
+        "rel": "noopener noreferrer nofollow",
+        "text": "peptidescostarica.net/"
+      }
+    ],
+    "mentions": true
+  },
+  "GitHub-C": {
+    "http": 200,
+    "links": [
+      {
+        "href": "https://peptidescostarica.net/lab-tests-coa-results/",
+        "rel": "noopener noreferrer nofollow",
+        "text": "peptidescostarica.net/lab-tests-coa-results/"
+      },
+      {
+        "href": "https://peptidescostarica.net/lab-tests-coa-results/",
+        "rel": "nofollow",
+        "text": "peptide COA lab results"
+      },
+      {
+        "href": "https://peptidescostarica.net/lab-tests-coa-results/",
+        "rel": "noopener noreferrer nofollow",
+        "text": "peptidescostarica.net/lab-tests-coa-results/"
+      }
+    ],
+    "mentions": true
+  },
+  "npm": {
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "PyPI": {
+    "http": 200,
+    "links": [],
+    "mentions": false
+  },
+  "crates": {
+    "error": "HTTP Error 404: Not Found"
+  },
+  "pub": {
+    "http": 200,
+    "links": [
+      {
+        "href": "https://peptidescostarica.net/lab-tests-coa-results/",
+        "rel": "ugc",
+        "text": "peptide COA lab results"
+      },
+      {
+        "href": "https://peptidescostarica.net/lab-tests-coa-results/",
+        "rel": "ugc",
+        "text": "Homepage"
+      },
+      {
+        "href": "https://peptidescostarica.net/lab-tests-coa-results/",
+        "rel": "ugc",
+        "text": "Homepage"
+      }
+    ],
+    "mentions": true
+  },
+  "jsDelivr": {
+    "http": 200,
+    "links": [
+      {
+        "href": "https://peptidescostarica.net/",
+        "rel": "noopener noreferrer nofollow",
+        "text": ""
+      },
+      {
+        "href": "https://peptidescostarica.net/",
+        "rel": "noopener noreferrer nofollow",
+        "text": ""
+      }
+    ],
+    "mentions": true
+  },
+  "UNPKG": {
+    "http": 200,
+    "links": [
+      {
+        "href": "https://peptidescostarica.net/",
+        "rel": "",
+        "text": "peptidescostarica.net"
+      },
+      {
+        "href": "https://peptidescostarica.net/",
+        "rel": "",
+        "text": "peptidescostarica.net"
+      }
+    ],
+    "mentions": true
+  },
+  "docs.rs": {
+    "http": 200,
+    "links": [
+      {
+        "href": "https://peptidescostarica.net/lab-tests-coa-results/",
+        "rel": "",
+        "text": "peptide COA lab results"
+      }
+    ],
+    "mentions": true
+  }
+}

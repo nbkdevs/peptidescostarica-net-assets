@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cold-Chain Lab Storage Monitor</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    h1 { margin: 0; font-size: 1.6rem; color: var(--accent); }
+    .badge { background: #0c4a6e; color: #bae6fd; padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border-radius: 12px; padding: 18px; border: 1px solid #334155; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+    select, input, textarea { width: 100%; background: #0f172a; color: var(--text); border: 1px solid #475569; border-radius: 8px; padding: 9px 10px; font-size: 0.95rem; }
+    textarea { min-height: 92px; font-family: monospace; }
+    button { margin-top: 14px; width: 100%; background: var(--accent); color: #0f172a; border: 0; border-radius: 8px; padding: 11px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+    .kpi { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .kpi div { background: #0f172a; border-radius: 8px; padding: 12px; border: 1px solid #334155; }
+    .kpi span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .kpi strong { font-size: 1.15rem; }
+    .status { margin-top: 12px; padding: 12px; border-radius: 8px; font-weight: 600; }
+    .ok { background: rgba(34,197,94,.15); color: #86efac; border: 1px solid var(--ok); }
+    .warn { background: rgba(245,158,11,.15); color: #fde68a; border: 1px solid var(--warn); }
+    .bad { background: rgba(239,68,68,.15); color: #fca5a5; border: 1px solid var(--bad); }
+    footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid #334155; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Cold-Chain Lab Storage Monitor</h1>
+      <span class="badge">2–8 °C &amp; −20 °C Excursion Audit</span>
+    </header>
+    <div class="grid">
+      <div class="card">
+        <h3>Storage Profile &amp; Readings</h3>
+        <label for="tier">Storage Band</label>
+        <select id="tier">
+          <option value="fridge">Refrigerated 2–8 °C (reconstituted solution)</option>
+          <option value="freezer">Freezer −25 to −15 °C (lyophilized powder)</option>
+          <option value="ambient">Controlled Ambient 15–25 °C (short transit)</option>
+        </select>
+        <label for="interval">Sampling Interval (hours per reading)</label>
+        <input id="interval" type="number" step="0.5" min="0.25" value="2" />
+        <label for="readings">Temperature Readings (°C)</label>
+        <textarea id="readings">4.1, 4.4, 5.0, 6.2, 7.8, 9.4, 8.9, 6.5, 4.8, 4.3</textarea>
+        <button id="run">Audit Temperature Log</button>
+      </div>
+      <div class="card">
+        <h3>Excursion Audit Summary</h3>
+        <div id="status" class="status ok">Ready to evaluate readings.</div>
+        <div class="kpi">
+          <div><span>Readings Count</span><strong id="kCount">—</strong></div>
+          <div><span>Mean / Peak (°C)</span><strong id="kPeak">—</strong></div>
+          <div><span>Out-of-Range Hours</span><strong id="kHours">—</strong></div>
+          <div><span>Stability Guidance</span><strong id="kWindow">—</strong></div>
+        </div>
+        <p id="notes" style="color:#94a3b8;font-size:0.88rem;margin-top:12px;"></p>
+      </div>
+    </div>
+    <footer>
+      <span>For laboratory research use only. Not medical advice.</span>
+      <span>Reference catalog: <a href="https://peptidescostarica.net/">peptides in Costa Rica</a> · <a href="https://github.com/nbkdevs/coldchain-vial-monitor">GitHub</a></span>
+    </footer>
+  </div>
+  <script>
+    const BANDS = {
+      fridge: { min: 2, max: 8, baseDays: 28, label: "2–8 °C" },
+      freezer: { min: -25, max: -15, baseDays: 365, label: "−25 to −15 °C" },
+      ambient: { min: 15, max: 25, baseDays: 7, label: "15–25 °C" },
+    };
+    function audit() {
+      const tier = BANDS[document.getElementById('tier').value];
+      const interval = Math.max(0.25, parseFloat(document.getElementById('interval').value) || 1);
+      const vals = document.getElementById('readings').value.split(/[\s,;]+/).map(Number).filter(n => !Number.isNaN(n));
+      if (!vals.length) return;
+      const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const peak = Math.max(...vals);
+      const low = Math.min(...vals);
+      const out = vals.filter(v => v < tier.min || v > tier.max);
+      const outHours = out.length * interval;
+      let cls = 'ok', msg = 'IN-SPEC: All readings within ' + tier.label + '.', windowTxt = tier.baseDays + ' days nominal';
+      if (outHours > 0 && outHours <= 6) {
+        cls = 'warn'; msg = 'MINOR EXCURSION: ' + out.length + ' reading(s) outside ' + tier.label + '. Verify lot integrity.';
+        windowTxt = Math.max(1, Math.round(tier.baseDays * 0.7)) + ' days conservative';
+      } else if (outHours > 6) {
+        cls = 'bad'; msg = 'MAJOR EXCURSION: ' + outHours.toFixed(1) + ' h outside ' + tier.label + '. Quarantine & re-verify purity.';
+        windowTxt = 'Re-test recommended';
+      }
+      const st = document.getElementById('status');
+      st.className = 'status ' + cls;
+      st.textContent = msg;
+      document.getElementById('kCount').textContent = vals.length;
+      document.getElementById('kPeak').textContent = mean.toFixed(1) + ' / ' + peak.toFixed(1) + ' °C';
+      document.getElementById('kHours').textContent = outHours.toFixed(1) + ' h';
+      document.getElementById('kWindow').textContent = windowTxt;
+      document.getElementById('notes').textContent = 'Min observed: ' + low.toFixed(1) + ' °C · Target band: ' + tier.label + ' · Audited locally in browser.';
+    }
+    document.getElementById('run').addEventListener('click', audit);
+    audit();
+  </script>
+</body>
+</html>

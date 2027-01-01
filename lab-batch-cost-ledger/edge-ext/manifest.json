@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Lab Batch Cost & Tier Ledger",
+  "version": "1.0.0",
+  "description": "Offline multi-vial laboratory budget calculator for tiered volume pricing, cost per mg, and single-lot savings.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Lab Batch Cost & Tier Ledger"
+  },
+  "permissions": []
+}

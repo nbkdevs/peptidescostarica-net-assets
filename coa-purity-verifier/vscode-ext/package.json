@@ -1,0 +1,37 @@
+{
+  "name": "coa-purity-verifier",
+  "displayName": "COA Purity & Lot Record Verifier",
+  "description": "Audit laboratory Certificate of Analysis (COA) HPLC purity, Mass Spectrometry molecular weight tolerance, and net mass variance inside VS Code.",
+  "version": "1.0.0",
+  "publisher": "nbkdevs",
+  "license": "MIT",
+  "icon": "icon.png",
+  "homepage": "https://peptidescostarica.net/lab-tests-coa-results/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nbkdevs/coa-purity-verifier"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "coa",
+    "hplc",
+    "laboratory",
+    "chemistry",
+    "qc"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "coaPurityVerifier.open",
+        "title": "Lab QC: Open COA Purity & Lot Record Verifier"
+      }
+    ]
+  }
+}

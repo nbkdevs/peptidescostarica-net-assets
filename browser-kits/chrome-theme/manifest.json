@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "Teal Laboratory Notebook",
+  "version": "1.0.0",
+  "description": "A calm teal and ivory browser theme inspired by laboratory notebooks and analytical glassware.",
+  "homepage_url": "https://peptidescostarica.net/",
+  "theme": {
+    "colors": {
+      "frame": [
+        18,
+        63,
+        64
+      ],
+      "frame_inactive": [
+        42,
+        83,
+        82
+      ],
+      "toolbar": [
+        240,
+        247,
+        243
+      ],
+      "tab_text": [
+        23,
+        51,
+        49
+      ],
+      "tab_background_text": [
+        235,
+        246,
+        240
+      ],
+      "background_tab": [
+        33,
+        88,
+        86
+      ],
+      "bookmark_text": [
+        23,
+        51,
+        49
+      ],
+      "ntp_background": [
+        239,
+        246,
+        241
+      ],
+      "ntp_text": [
+        23,
+        51,
+        49
+      ],
+      "ntp_link": [
+        8,
+        107,
+        104
+      ],
+      "omnibox_background": [
+        255,
+        255,
+        255
+      ],
+      "omnibox_text": [
+        23,
+        51,
+        49
+      ]
+    },
+    "images": {
+      "theme_ntp_background": "images/ntp.png"
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat"
+    }
+  }
+}
